@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Multi-Section Website</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      opacity: 0;
+      animation: fadeInPage 0.8s forwards;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @keyframes fadeInPage {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Header */
+    header {
+      background: #007bff;
+      color: white;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 8px 15px;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      user-select: none;
+    }
+    nav button:focus {
+      outline: 3px solid #ffdb4d;
+      outline-offset: 2px;
+    }
+    nav button.active,
+    nav button:hover {
+      background: white;
+      color: #007bff;
+      transform: scale(1.05);
+    }
+
+    /* Container */
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      min-height: 400px;
+      position: relative;
+    }
+
+    /* Section styling */
+    section {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    section.active {
+      opacity: 1;
+      position: relative;
+      pointer-events: auto;
+    }
+    h2 {
+      margin-top: 0;
+      color: #007bff;
+    }
+
+    /* Form styles */
+    form {
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    input[type="submit"] {
+      margin-top: 20px;
+      background: #007bff;
+      border: none;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+      border-radius: 5px;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+    }
+    input[type="submit"]:hover,
+    input[type="submit"]:focus {
+      background: #0056b3;
+      outline: none;
+    }
+    .error {
+      color: red;
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+    .success-message {
+      color: green;
+      font-weight: 600;
+      margin-top: 15px;
+      background: #d4edda;
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #c3e6cb;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>My Multi-Section Website</h1>
+  <nav role="navigation" aria-label="Main navigation">
+    <button class="nav-btn active" data-target="tutorials" aria-controls="tutorials" aria-selected="true" role="tab" tabindex="0">Tutorials</button>
+    <button class="nav-btn" data-target="blogs" aria-controls="blogs" aria-selected="false" role="tab" tabindex="-1">Blogs</button>
+    <button class="nav-btn" data-target="constructors" aria-controls="constructors" aria-selected="false" role="tab" tabindex="-1">Constructors</button>
+  </nav>
+</header>
+
+<main role="main">
+  <!-- Tutorials Section -->
+  <section id="tutorials" class="active" role="tabpanel" tabindex="0" aria-labelledby="tutorials-tab" aria-hidden="false">
+    <h2>Tutorials</h2>
+    <p>Welcome to our Tutorials section. Subscribe to receive updates!</p>
+    <form id="tutorialForm" novalidate aria-describedby="tutorialHelp">
+      <label for="tutorialName">Full Name *</label>
+      <input type="text" id="tutorialName" name="tutorialName" required aria-required="true" aria-describedby="tutorialNameError" />
+      <div class="error" id="tutorialNameError" aria-live="polite"></div>
+
+      <label for="tutorialEmail">Email *</label>
+      <input type="email" id="tutorialEmail" name="tutorialEmail" required aria-required="true" aria-describedby="tutorialEmailError" />
+      <div class="error" id="tutorialEmailError" aria-live="polite"></div>
+
+      <input type="submit" value="Subscribe" />
+      <div class="success-message" id="tutorialSuccess" style="display:none;" role="alert"></div>
+    </form>
+  </section>    
+
+  <!-- Blogs Section -->
+  <section id="blogs" role="tabpanel" tabindex="0" aria-labelledby="blogs-tab" aria-hidden="true">
+    <h2>Blogs</h2>
+    <p>Read our latest blogs or leave your comments below:</p>
+    <form id="blogForm" novalidate>
+      <label for="blogName">Name *</label>
+      <input type="text" id="blogName" name="blogName" required aria-required="true" aria-describedby="blogNameError" />
+      <div class="error" id="blogNameError" aria-live="polite"></div>
+
+      <label for="blogEmail">Email *</label>
+      <input type="email" id="blogEmail" name="blogEmail" required aria-required="true" aria-describedby="blogEmailError" />
+      <div class="error" id="blogEmailError" aria-live="polite"></div>
+
+      <label for="blogComment">Comment *</label>
+      <textarea id="blogComment" name="blogComment" rows="4" required aria-required="true" aria-describedby="blogCommentError"></textarea>
+      <div class="error" id="blogCommentError" aria-live="polite"></div>
+
+      <input type="submit" value="Submit Comment" />
+      <div class="success-message" id="blogSuccess" style="display:none;" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- Constructors Section -->
+  <section id="constructors" role="tabpanel" tabindex="0" aria-labelledby="constructors-tab" aria-hidden="true">
+    <h2>Constructors - Request a Quote</h2>
+    <p>Fill out the form to get a free estimate for your construction project.</p>
+    <form id="constructorForm" novalidate>
+      <label for="companyName">Company Name *</label>
+      <input type="text" id="companyName" name="companyName" required aria-required="true" aria-describedby="companyNameError" />
+      <div class="error" id="companyNameError" aria-live="polite"></div>
+
+      <label for="contactName">Contact Person *</label>
+      <input type="text" id="contactName" name="contactName" required aria-required="true" aria-describedby="contactNameError" />
+      <div class="error" id="contactNameError" aria-live="polite"></div>
+
+      <label for="contactEmail">Email *</label>
+      <input type="email" id="contactEmail" name="contactEmail" required aria-required="true" aria-describedby="contactEmailError" />
+      <div class="error" id="contactEmailError" aria-live="polite"></div>
+
+      <label for="phoneNumber">Phone Number *</label>
+      <input type="tel" id="phoneNumber" name="phoneNumber" maxlength="15" required aria-required="true" aria-describedby="phoneNumberError" />
+      <div class="error" id="phoneNumberError" aria-live="polite"></div>
+
+      <label for="projectDetails">Project Details *</label>
+      <textarea id="projectDetails" name="projectDetails" rows="5" required aria-required="true" aria-describedby="projectDetailsError"></textarea>
+      <div class="error" id="projectDetailsError" aria-live="polite"></div>
+
+      <input type="submit" value="Request Quote" />
+      <div class="success-message" id="constructorSuccess" style="display:none;" role="alert"></div>
+    </form>
+  </section>
+</main>
+
+<script>
+  // Navigation tab switching with accessibility
+  const navButtons = document.querySelectorAll('.nav-btn');
+  const sections = document.querySelectorAll('main section');
+
+  function activateTab(targetId) {
+    navButtons.forEach((btn) => {
+      const isTarget = btn.getAttribute('data-target') === targetId;
+      btn.classList.toggle('active', isTarget);
+      btn.setAttribute('aria-selected', isTarget);
+      btn.tabIndex = isTarget ? 0 : -1;
+    });
+    sections.forEach(section => {
+      const isTarget = section.id === targetId;
+      section.classList.toggle('active', isTarget);
+      section.setAttribute('aria-hidden', !isTarget);
+      if (isTarget) section.focus();
+    });
+  }
+
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.getAttribute('data-target')));
+    btn.addEventListener('keydown', e => {
+      let index = Array.from(navButtons).indexOf(e.target);
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        let next = (index + 1) % navButtons.length;
+        navButtons[next].focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        let prev = (index - 1 + navButtons.length) % navButtons.length;
+        navButtons[prev].focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateTab(e.target.getAttribute('data-target'));
+      }
+    });
+  });
+
+  // Validation utilities
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+  function validatePhone(phone) {
+    const re = /^[0-9]{7,15}$/;
+    return re.test(phone);
+  }
+
+  function clearErrors(form) {
+    form.querySelectorAll('.error').forEach(e => e.textContent = '');
+  }
+  function showError(id, message) {
+    document.getElementById(id).textContent = message;
+  }
+
+  // Tutorial form submit
+  document.getElementById('tutorialForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    clearErrors(form);
+    const name = form.tutorialName.value.trim();
+    const email = form.tutorialEmail.value.trim();
+    let valid = true;
+
+    if (!name) {
+      showError('tutorialNameError', 'Full Name is required.');
+      valid = false;
+    }
+    if (!email) {
+      showError('tutorialEmailError', 'Email is required.');
+      valid = false;
+    } else if (!validateEmail(email)) {
+      showError('tutorialEmailError', 'Please enter a valid email.');
+      valid = false;
+    }
+
+    if (valid) {
+      const success = document.getElementById('tutorialSuccess');
+      success.textContent = `Thank you, ${name}! You are subscribed.`;
+      success.style.display = 'block';
+      form.reset();
+    }
+  });
+
+  // Blog form submit
+  document.getElementById('blogForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    clearErrors(form);
+    const name = form.blogName.value.trim();
+    const email = form.blogEmail.value.trim();
+    const comment = form.blogComment.value.trim();
+    let valid = true;
+
+    if (!name) {
+      showError('blogNameError', 'Name is required.');
+      valid = false;
+    }
+    if (!email) {
+      showError('blogEmailError', 'Email is required.');
+      valid = false;
+    } else if (!validateEmail(email)) {
+      showError('blogEmailError', 'Please enter a valid email.');
+      valid = false;
+    }
+    if (!comment) {
+      showError('blogCommentError', 'Comment cannot be empty.');
+      valid = false;
+    }
+
+    if (valid) {
+      const success = document.getElementById('blogSuccess');
+      success.textContent = `Thanks for your comment, ${name}!`;
+      success.style.display = 'block';
+      form.reset();
+    }
+  });
+
+  // Constructor form submit
+  document.getElementById('constructorForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    clearErrors(form);
+    const company = form.companyName.value.trim();
+    const contact = form.contactName.value.trim();
+    const email = form.contactEmail.value.trim();
+    const phone = form.phoneNumber.value.trim();
+    const details = form.projectDetails.value.trim();
+    let valid = true;
+
+    if (!company) {
+      showError('companyNameError', 'Company Name is required.');
+      valid = false;
+    }
+    if (!contact) {
+      showError('contactNameError', 'Contact Person is required.');
+      valid = false;
+    }
+    if (!email) {
+      showError('contactEmailError', 'Email is required.');
+      valid = false;
+    } else if (!validateEmail(email)) {
+      showError('contactEmailError', 'Please enter a valid email.');
+      valid = false;
+    }
+    if (!phone) {
+      showError('phoneNumberError', 'Phone Number is required.');
+      valid = false;
+    } else if (!validatePhone(phone)) {
+      showError('phoneNumberError', 'Phone number must be 7 to 15 digits.');
+      valid = false;
+    }
+    if (!details) {
+      showError('projectDetailsError', 'Project details are required.');
+      valid = false;
+    }
+
+    if (valid) {
+      const success = document.getElementById('constructorSuccess');
+      success.textContent =
+        `Thank you, ${contact}! We received your request and will contact you soon.`;
+      success.style.display = 'block';
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
